@@ -6,8 +6,6 @@
     <title>Top 10 Giống Chó Nổi Tiếng Ở Việt Nam</title>
     <style>
         /* === CSS CƠ BẢN === */
-        
-        /* Reset CSS mặc định */
         * {
             margin: 0;
             padding: 0;
@@ -19,8 +17,7 @@
             background-color: #fcf9f2;
             color: #333;
             line-height: 1.6;
-            /* Ẩn thanh cuộn trong lúc loading */
-            overflow: hidden; 
+            overflow: hidden; /* Ẩn thanh cuộn lúc loading */
         }
 
         /* --- MÀN HÌNH LOADING --- */
@@ -30,7 +27,7 @@
             left: 0;
             width: 100%;
             height: 100vh;
-            background-color: #ffb74d; /* Màu cam nhạt ấm áp */
+            background-color: #ffb74d;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -39,12 +36,11 @@
             transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
         }
 
-        /* Vòng tròn xoay (Spinner) */
         .spinner {
             width: 60px;
             height: 60px;
             border: 6px solid #fff;
-            border-top: 6px solid #d84315; /* Màu viền trên nổi bật */
+            border-top: 6px solid #d84315;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 20px;
@@ -69,11 +65,50 @@
             100% { opacity: 0.6; }
         }
 
-        /* --- PHẦN NỘI DUNG CHÍNH (Sau khi load xong) --- */
-        
-        /* Phần Hero Banner (Tiêu đề chính) */
+        /* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+        .navbar {
+            background-color: #fff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d84315;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            margin-left: 30px;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d84315;
+        }
+
+        /* Hiệu ứng gạch dưới cho trang đang chọn */
+        .nav-links a.active {
+            color: #d84315;
+            border-bottom: 2px solid #d84315;
+            padding-bottom: 5px;
+        }
+
+        /* --- PHẦN HERO BANNER --- */
         .hero {
-            /* Vẫn giữ link mạng cho ảnh bìa để web không bị trống trải. Bạn có thể thay bằng url('./anh-bia.jpg') nếu muốn */
             background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
@@ -99,7 +134,7 @@
             text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
         }
 
-        /* Phần Giới thiệu khái quát */
+        /* --- PHẦN GIỚI THIỆU --- */
         .intro-section {
             max-width: 1000px;
             margin: 50px auto;
@@ -150,7 +185,7 @@
             transform: scale(1.03);
         }
 
-        /* Nút kêu gọi hành động (Giả lập) */
+        /* Nút kêu gọi hành động */
         .btn-explore {
             display: inline-block;
             margin-top: 20px;
@@ -170,188 +205,6 @@
             background-color: #bf360c;
         }
 
-        /* --- PHẦN DANH SÁCH 10 GIỐNG CHÓ (MỚI THÊM) --- */
-        .dog-list-section {
-            max-width: 1200px;
-            margin: 50px auto;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .dog-list-section h2 {
-            color: #d84315;
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-        }
-
-        /* Lưới hiển thị các thẻ chó */
-        .dog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-        }
-
-        /* Từng thẻ chó */
-        .dog-card {
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .dog-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-        }
-
-        .dog-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            /* Đổi màu nền phòng khi ảnh lỗi chưa load được */
-            background-color: #eee; 
-        }
-
-        .dog-card h3 {
-            color: #333;
-            margin: 15px 0 10px 0;
-            font-size: 1.3rem;
-        }
-
-        .dog-card p {
-            padding: 0 15px 20px 15px;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        /* --- CSS CHO MODAL CHI TIẾT (CỬA SỔ NỔI) --- */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            z-index: 10000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.7);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-content {
-            background-color: #fff;
-            width: 100%;
-            max-width: 800px;
-            border-radius: 12px;
-            position: relative;
-            padding: 25px;
-            max-height: 90vh;
-            overflow-y: auto;
-            transform: translateY(-20px);
-            transition: transform 0.3s ease;
-        }
-
-        /* Hiệu ứng hiển thị mượt mà */
-        .modal-overlay.show {
-            opacity: 1;
-        }
-        .modal-overlay.show .modal-content {
-            transform: translateY(0);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 30px;
-            font-weight: bold;
-            color: #555;
-            cursor: pointer;
-            line-height: 1;
-        }
-        
-        .close-btn:hover { color: #d84315; }
-
-        .modal-title {
-            color: #d84315;
-            font-size: 2rem;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #ffb74d;
-            padding-bottom: 10px;
-        }
-
-        /* Khung chứa ảnh để lướt (Slider) */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            background-color: #f5f5f5;
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            margin-bottom: 15px;
-        }
-
-        .slider-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            font-size: 20px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background-color 0.3s;
-        }
-        
-        .slider-btn:hover { background-color: #d84315; }
-        .slider-btn.prev { left: 10px; }
-        .slider-btn.next { right: 10px; }
-
-        .image-counter {
-            text-align: center;
-            font-weight: bold;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        /* Định dạng nội dung chi tiết */
-        .modal-info h4 {
-            color: #333;
-            margin-top: 15px;
-            font-size: 1.2rem;
-        }
-        .modal-info p {
-            margin-top: 5px;
-            margin-bottom: 10px;
-            color: #555;
-            text-align: justify;
-        }
-
-        /* Thêm hiệu ứng trỏ chuột cho thẻ chó */
-        .dog-card {
-            cursor: pointer;
-        }
-
         /* Footer */
         footer {
             text-align: center;
@@ -361,344 +214,72 @@
             margin-top: 50px;
         }
 
-        /* Reponsive cho điện thoại */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            .intro-section {
-                flex-direction: column;
-                margin: 20px;
-            }
+            .hero h1 { font-size: 2rem; }
+            .intro-section { flex-direction: column; margin: 20px; }
+            .navbar { flex-direction: column; gap: 10px; padding: 15px; }
+            .nav-links a { margin: 0 10px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- === MÀN HÌNH LOADING === -->
+    <!-- Màn hình Loading -->
     <div id="loading-screen">
         <div class="spinner"></div>
-        <div class="loading-text">Đang gọi các bé cún...</div>
+        <div class="loading-text">Đang tải dữ liệu...</div>
     </div>
 
-    <!-- === NỘI DUNG TRANG WEB === -->
+    <!-- Thanh menu điều hướng (Navbar) -->
+    <nav class="navbar">
+        <div class="nav-brand">🐾 Thú Cưng VN</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Trang chủ</a>
+            <a href="danh-sach.html">Khám phá</a>
+        </div>
+    </nav>
     
-    <!-- Phần Hình ảnh to (Hero Banner) -->
+    <!-- Hero Banner -->
     <header class="hero">
         <h1>Top 10 Giống Chó Được Yêu Thích Nhất</h1>
         <p>Hành trình khám phá những người bạn bốn chân tuyệt vời nhất trên dải đất hình chữ S.</p>
     </header>
 
-    <!-- Phần Giới thiệu khái quát -->
+    <!-- Nội dung giới thiệu -->
     <main>
         <section class="intro-section">
             <div class="intro-content">
                 <h2>Người bạn đồng hành trung thành</h2>
                 <p>Từ lâu, chó không chỉ đơn thuần là một vật nuôi giữ nhà mà đã trở thành những thành viên thực thụ, mang lại niềm vui và sự ấm áp cho mọi gia đình Việt Nam.</p>
                 <p>Với sự phát triển của cộng đồng yêu thú cưng, ngày càng có nhiều giống chó đa dạng được đưa về chăm sóc. Có những bé nhỏ nhắn, tinh nghịch, cũng có những giống chó to lớn, dũng mãnh và bảo vệ chủ nhân tuyệt đối.</p>
-                <p>Vậy, đâu là những khuôn mặt "vàng" trong làng thú cưng đang làm mưa làm gió hiện nay? Hãy cùng chúng tôi điểm qua danh sách <strong>Top 10 giống chó nổi tiếng và được nuôi nhiều nhất tại Việt Nam</strong> trong phần tiếp theo nhé!</p>
+                <p>Vậy, đâu là những khuôn mặt "vàng" trong làng thú cưng đang làm mưa làm gió hiện nay? Hãy cùng chúng tôi điểm qua danh sách <strong>Top 10 giống chó nổi tiếng và được nuôi nhiều nhất tại Việt Nam</strong> nhé!</p>
                 
-                <button id="btn-explore" class="btn-explore" onclick="hienThiDanhSach()">Khám phá ngay &darr;</button>
+                <!-- Nút chuyển sang trang Danh sách -->
+                <a href="danh-sach.html" class="btn-explore">Khám phá ngay &rarr;</a>
             </div>
             
             <div class="intro-image">
-                <!-- Vẫn giữ link mạng cho ảnh giới thiệu. Nếu bạn có thư mục "anh-chung" và có file intro.jpg, bạn đổi thành src="./anh-chung/intro.jpg" -->
                 <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Hình ảnh chú chó dễ thương">
             </div>
         </section>
-
-        <!-- Phần Danh sách 10 giống chó -->
-        <section id="kham-pha" class="dog-list-section" style="display: none;">
-            <h2>Top 10 Giống Chó Phổ Biến</h2>
-            <div class="dog-grid">
-                
-                <!-- SỬ DỤNG ĐƯỜNG DẪN CỤC BỘ (LOCAL PATH) CHO ẢNH BÌA THẺ -->
-                <div class="dog-card" onclick="moChiTiet('poodle')">
-                    <img src="./poodle/1.jpg" alt="Poodle">
-                    <h3>1. Chó Poodle</h3>
-                    <p>Giống chó thông minh thứ 2 thế giới, lông xoăn, không rụng lông, rất thích hợp nuôi ở chung cư và căn hộ.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('phocsoc')">
-                    <img src="./phocsoc/1.jpg" alt="Phốc Sóc">
-                    <h3>2. Chó Phốc Sóc</h3>
-                    <p>Ngoại hình nhỏ nhắn như cục bông gòn, tính cách vui vẻ, hoạt bát nhưng đôi khi hơi "chảnh".</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('pug')">
-                    <img src="./pug/1.jpg" alt="Pug">
-                    <h3>3. Chó Pug (Mặt Xệ)</h3>
-                    <p>Khuôn mặt nhiều nếp nhăn ngộ nghĩnh, tính tình hiền lành, thân thiện và đặc biệt rất ham ăn, ham ngủ.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('corgi')">
-                    <img src="./corgi/1.jpg" alt="Corgi">
-                    <h3>4. Chó Corgi</h3>
-                    <p>Nổi tiếng với chiếc "chân ngắn, mông to". Corgi rất lanh lợi, thông minh và cực kỳ đáng yêu.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('golden')">
-                    <img src="./golden/1.jpg" alt="Golden Retriever">
-                    <h3>5. Golden Retriever</h3>
-                    <p>Loài chó thân thiện nhất thế giới. Cực kỳ trung thành, tình cảm và rất yêu quý trẻ em.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('husky')">
-                    <img src="./husky/1.jpg" alt="Husky">
-                    <h3>6. Chó Husky ("Ngáo")</h3>
-                    <p>Đẹp mã, vóc dáng dũng mãnh nhưng biểu cảm lại cực kỳ hài hước và thường xuyên có những hành động "ngáo ngơ".</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('alaska')">
-                    <img src="./alaska/1.jpg" alt="Alaska">
-                    <h3>7. Chó Alaska</h3>
-                    <p>Họ hàng với Husky nhưng vóc dáng to lớn hơn. Alaska có bộ lông dày dặn, tính cách hiền lành và trung thành.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('chihuahua')">
-                    <img src="./chihuahua/1.jpg" alt="Chihuahua">
-                    <h3>8. Chó Chihuahua</h3>
-                    <p>Một trong những giống chó nhỏ nhất thế giới. Chúng dũng cảm, luôn cảnh giác và giữ nhà rất giỏi.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('phuquoc')">
-                    <img src="./phuquoc/1.jpg" alt="Chó Phú Quốc">
-                    <h3>9. Chó Phú Quốc</h3>
-                    <p>Giống chó bản địa nổi tiếng của Việt Nam với xoáy lông đặc trưng trên lưng, cực kỳ thông minh và dũng mãnh.</p>
-                </div>
-
-                <div class="dog-card" onclick="moChiTiet('choco')">
-                    <img src="./choco/1.jpg" alt="Chó cỏ">
-                    <h3>10. Chó Cỏ (Chó Ta)</h3>
-                    <p>Không kiêu sa nhưng lại là người bạn trung thành nhất, thông minh, dễ nuôi và giữ nhà cực kỳ tuyệt vời.</p>
-                </div>
-
-            </div>
-        </section>
-
     </main>
-
-    <!-- Modal Chi Tiết (Ẩn mặc định) -->
-    <div id="modal-chi-tiet" class="modal-overlay" style="display: none;">
-        <div class="modal-content">
-            <span class="close-btn" onclick="dongModal()">&times;</span>
-            <h2 id="modal-title" class="modal-title">Tên Giống Chó</h2>
-            
-            <div class="slider-container">
-                <button class="slider-btn prev" onclick="chuyenAnh(-1)">&#10094;</button>
-                <img id="modal-img" src="" alt="Ảnh chi tiết">
-                <button class="slider-btn next" onclick="chuyenAnh(1)">&#10095;</button>
-            </div>
-            <div id="image-counter" class="image-counter">1 / 5</div>
-
-            <div id="modal-info" class="modal-info">
-                <!-- Nội dung được điền tự động bằng JavaScript -->
-            </div>
-        </div>
-    </div>
 
     <!-- Chân trang -->
     <footer>
-        <p>&copy; 2026 - Dự án Giới thiệu những chú chó dễ thương!!!.</p>
+        <p>&copy; 2026 - Dự án Giới thiệu Thú cưng.</p>
+        <p>Nhóm phát triển: Nguyễn Minh Dũng, Lưu Thành Đông, Trần Quang Nam Khánh</p>
     </footer>
 
-    <!-- === JAVASCRIPT === -->
+    <!-- JavaScript (Chỉ dùng cho Loading Screen) -->
     <script>
-        // Khi toàn bộ trang web (bao gồm cả hình ảnh) đã tải xong
         window.addEventListener('load', function() {
             setTimeout(function() {
                 const loadingScreen = document.getElementById('loading-screen');
                 loadingScreen.style.opacity = '0';
                 loadingScreen.style.visibility = 'hidden';
                 document.body.style.overflow = 'auto';
-            }, 1500); 
+            }, 1000); 
         });
-
-        // Hàm JavaScript xử lý sự kiện khi bấm nút "Khám phá ngay"
-        function hienThiDanhSach() {
-            var phanDanhSach = document.getElementById("kham-pha");
-            var nutBam = document.getElementById("btn-explore");
-
-            if (phanDanhSach.style.display === "none") {
-                phanDanhSach.style.display = "block";
-                nutBam.innerHTML = "Ẩn danh sách &uarr;";
-                phanDanhSach.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                phanDanhSach.style.display = "none";
-                nutBam.innerHTML = "Khám phá ngay &darr;";
-            }
-        }
-
-        // --- CẬP NHẬT ĐƯỜNG DẪN CỤC BỘ (LOCAL PATH) CHO MẢNG ẢNH ---
-        const duLieuCho = {
-            'poodle': {
-                ten: '1. Chó Poodle',
-                thongTin: '<h4>Nguồn gốc</h4><p>Được cho là xuất xứ từ Đức và Pháp. Poodle ban đầu được lai tạo để săn vịt nước.</p><h4>Đặc điểm nổi bật</h4><p>Sở hữu bộ lông xoăn đặc trưng, ít rụng lông và không có mùi hôi. Chúng vô cùng thông minh (đứng thứ 2 thế giới), dễ huấn luyện và rất quấn chủ.</p><h4>Chăm sóc</h4><p>Cần thường xuyên chải chuốt và cắt tỉa lông định kỳ để tránh xơ rối. Phù hợp nuôi trong căn hộ chung cư.</p>',
-                anh: [
-                    './poodle/1.jpg',
-                    './poodle/2.jpg',
-                    './poodle/3.jpg',
-                    './poodle/4.jpg',
-                    './poodle/5.jpg'
-                ]
-            },
-            'phocsoc': {
-                ten: '2. Chó Phốc Sóc (Pomeranian)',
-                thongTin: '<h4>Nguồn gốc</h4><p>Xuất xứ từ vùng Pomerania (Đức và Ba Lan).</p><h4>Đặc điểm nổi bật</h4><p>Kích thước siêu nhỏ gọn, bộ lông xù kép như cục bông. Chúng rất hoạt bát, tò mò, và vô cùng trung thành. Tuy nhỏ nhưng tiếng sủa rất vang, làm chó báo động tốt.</p><h4>Chăm sóc</h4><p>Bộ lông dày cần chải mỗi ngày. Chúng khá kén ăn và có thể gặp vấn đề xương khớp do quá nhỏ bé.</p>',
-                anh: [
-                    './phocsoc/1.jpg',
-                    './phocsoc/2.jpg',
-                    './phocsoc/3.jpg',
-                    './phocsoc/4.jpg',
-                    './phocsoc/5.jpg'
-                ]
-            },
-            'pug': {
-                ten: '3. Chó Pug (Mặt Xệ)',
-                thongTin: '<h4>Nguồn gốc</h4><p>Trung Quốc, từng là giống chó quý tộc thời xưa.</p><h4>Đặc điểm nổi bật</h4><p>Khuôn mặt xệ với nhiều nếp nhăn, mắt to tròn. Tính cách cực kỳ thân thiện, hiền lành, thích được ôm ấp và đặc biệt rất ham ngủ rớ.</p><h4>Chăm sóc</h4><p>Dễ mắc bệnh hô hấp do cấu trúc mũi ngắn. Cần vệ sinh nếp nhăn trên mặt thường xuyên và kiểm soát chế độ ăn vì rất dễ béo phì.</p>',
-                anh: [
-                    './pug/1.jpg',
-                    './pug/2.jpg',
-                    './pug/3.jpg',
-                    './pug/4.jpg',
-                    './pug/5.jpg'
-                ]
-            },
-            'corgi': {
-                ten: '4. Chó Corgi',
-                thongTin: '<h4>Nguồn gốc</h4><p>Xứ Wales (Vương quốc Anh), được Nữ hoàng Anh vô cùng yêu thích.</p><h4>Đặc điểm nổi bật</h4><p>Đặc trưng với đôi chân ngắn cun củn và chiếc mông to. Corgi rất lanh lợi, thông minh và tràn đầy năng lượng.</p><h4>Chăm sóc</h4><p>Rụng lông khá nhiều. Cần vận động thường xuyên để xả năng lượng và tránh béo phì (béo phì rất nguy hiểm cho cột sống do lưng dài).</p>',
-                anh: [
-                    './corgi/1.jpg',
-                    './corgi/2.jpg',
-                    './corgi/3.jpg',
-                    './corgi/4.jpg',
-                    './corgi/5.jpg'
-                ]
-            },
-            'golden': {
-                ten: '5. Golden Retriever',
-                thongTin: '<h4>Nguồn gốc</h4><p>Scotland.</p><h4>Đặc điểm nổi bật</h4><p>Sở hữu bộ lông vàng óng ả. Được mệnh danh là "loài chó thân thiện nhất", chúng rất hiền lành, kiên nhẫn, yêu trẻ em và tuyệt đối trung thành.</p><h4>Chăm sóc</h4><p>Là giống chó lớn nên cần không gian rộng rãi và vận động mỗi ngày. Lông dài cần chải thường xuyên.</p>',
-                anh: [
-                    './golden/1.jpg',
-                    './golden/2.jpg',
-                    './golden/3.jpg',
-                    './golden/4.jpg',
-                    './golden/5.jpg'
-                ]
-            },
-            'husky': {
-                ten: '6. Chó Husky ("Ngáo")',
-                thongTin: '<h4>Nguồn gốc</h4><p>Vùng Đông Bắc Siberia, Nga.</p><h4>Đặc điểm nổi bật</h4><p>Ngoại hình giống sói với đôi mắt xanh biếc. Dù vẻ ngoài ngầu nhưng tính cách lại cực kỳ hài hước, hay tru lên và biểu cảm phong phú.</p><h4>Chăm sóc</h4><p>Bộ lông cực dày sinh ra cho vùng tuyết lạnh nên cần môi trường mát mẻ. Đòi hỏi vận động cực kỳ cao nếu không sẽ cắn phá đồ đạc.</p>',
-                anh: [
-                    './husky/1.jpg',
-                    './husky/2.jpg',
-                    './husky/3.jpg',
-                    './husky/4.jpg',
-                    './husky/5.jpg'
-                ]
-            },
-            'alaska': {
-                ten: '7. Chó Alaska',
-                thongTin: '<h4>Nguồn gốc</h4><p>Bắc Mỹ (bang Alaska).</p><h4>Đặc điểm nổi bật</h4><p>To lớn và cơ bắp hơn Husky. Alaska rất điềm tĩnh, hiền lành, sống tình cảm và hòa đồng với con người. Ít có thói quen bảo vệ lãnh thổ.</p><h4>Chăm sóc</h4><p>Cũng giống Husky, cần môi trường mát mẻ, vận động nhiều. Đặc biệt chế độ ăn cần nhiều protein để duy trì vóc dáng.</p>',
-                anh: [
-                    './alaska/1.jpg',
-                    './alaska/2.jpg',
-                    './alaska/3.jpg',
-                    './alaska/4.jpg',
-                    './alaska/5.jpg'
-                ]
-            },
-            'chihuahua': {
-                ten: '8. Chó Chihuahua',
-                thongTin: '<h4>Nguồn gốc</h4><p>Mexico.</p><h4>Đặc điểm nổi bật</h4><p>Giống chó nhỏ nhất thế giới nhưng lại có "tinh thần thép". Rất cảnh giác, dũng cảm, luôn sủa lớn khi có người lạ. Rất quấn chủ.</p><h4>Chăm sóc</h4><p>Rất dễ nuôi, ăn ít. Do kích thước nhỏ, cần cẩn thận trong di chuyển để không vô tình giẫm phải làm chúng bị thương.</p>',
-                anh: [
-                    './chihuahua/1.jpg',
-                    './chihuahua/2.jpg',
-                    './chihuahua/3.jpg',
-                    './chihuahua/4.jpg',
-                    './chihuahua/5.jpg'
-                ]
-            },
-            'phuquoc': {
-                ten: '9. Chó Phú Quốc',
-                thongTin: '<h4>Nguồn gốc</h4><p>Đảo Phú Quốc, Việt Nam.</p><h4>Đặc điểm nổi bật</h4><p>Sở hữu dải lông mọc ngược (xoáy) trên lưng và màng chân vịt giúp bơi lội giỏi. Chó Phú Quốc cực kỳ thông minh, trung thành, gan dạ và có bản năng săn mồi tuyệt vời.</p><h4>Chăm sóc</h4><p>Rất dễ nuôi, thích hợp với khí hậu nóng ẩm. Cần không gian rộng để vận động và chạy nhảy.</p>',
-                anh: [
-                    './phuquoc/1.jpg',
-                    './phuquoc/2.jpg',
-                    './phuquoc/3.jpg',
-                    './phuquoc/4.jpg',
-                    './phuquoc/5.jpg'
-                ]
-            },
-            'choco': {
-                ten: '10. Chó Cỏ (Chó Ta)',
-                thongTin: '<h4>Nguồn gốc</h4><p>Việt Nam.</p><h4>Đặc điểm nổi bật</h4><p>Có nhiều dòng như Bắc Hà, Phú Quốc, Dingo Đông Dương... Nhìn chung chó ta cực kỳ thông minh, dẻo dai, dễ nuôi, sức đề kháng cao và trông nhà số 1.</p><h4>Chăm sóc</h4><p>Không đòi hỏi thức ăn cầu kỳ, ít bệnh vặt, cực kỳ phù hợp với khí hậu và điều kiện sống tại Việt Nam.</p>',
-                anh: [
-                    './choco/1.jpg',
-                    './choco/2.jpg',
-                    './choco/3.jpg',
-                    './choco/4.jpg',
-                    './choco/5.jpg'
-                ]
-            }
-        };
-
-        // Biến toàn cục lưu trạng thái slide
-        let danhSachAnhHienTai = [];
-        let chiSoAnh = 0;
-
-        // Hàm mở cửa sổ Modal khi bấm vào thẻ chó
-        function moChiTiet(maCho) {
-            const cho = duLieuCho[maCho];
-            if(!cho) return;
-
-            document.getElementById('modal-title').innerText = cho.ten;
-            document.getElementById('modal-info').innerHTML = cho.thongTin;
-            
-            danhSachAnhHienTai = cho.anh;
-            chiSoAnh = 0;
-            capNhatGiaoDienAnh();
-
-            const modal = document.getElementById('modal-chi-tiet');
-            modal.style.display = "flex";
-            
-            setTimeout(function() {
-                modal.classList.add('show');
-            }, 10);
-            
-            document.body.style.overflow = "hidden";
-        }
-
-        // Hàm đóng Modal
-        function dongModal() {
-            const modal = document.getElementById('modal-chi-tiet');
-            modal.classList.remove('show'); 
-            
-            setTimeout(function() {
-                modal.style.display = "none";
-            }, 300);
-
-            document.body.style.overflow = "auto";
-        }
-
-        // Hàm chuyển đổi ảnh qua lại
-        function chuyenAnh(buocNhay) {
-            chiSoAnh += buocNhay; 
-            
-            if (chiSoAnh >= danhSachAnhHienTai.length) {
-                chiSoAnh = 0;
-            } else if (chiSoAnh < 0) {
-                chiSoAnh = danhSachAnhHienTai.length - 1;
-            }
-            
-            capNhatGiaoDienAnh();
-        }
-
-        // Hàm phụ để cập nhật thuộc tính src của img
-        function capNhatGiaoDienAnh() {
-            document.getElementById('modal-img').src = danhSachAnhHienTai[chiSoAnh];
-            document.getElementById('image-counter').innerText = (chiSoAnh + 1) + " / " + danhSachAnhHienTai.length;
-        }
     </script>
 </body>
 </html>
