@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách 10 Giống Chó Nổi Tiếng</title>
+    <style>
+        /* === CSS CƠ BẢN === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcf9f2;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+        .navbar {
+            background-color: #fff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d84315;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            margin-left: 30px;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d84315;
+        }
+
+        .nav-links a.active {
+            color: #d84315;
+            border-bottom: 2px solid #d84315;
+            padding-bottom: 5px;
+        }
+
+        /* --- TIÊU ĐỀ TRANG --- */
+        .page-header {
+            background: linear-gradient(135deg, #d84315 0%, #ff6e40 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* --- DANH SÁCH GIỐNG CHÓ --- */
+        .dog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            padding: 32px 24px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .dog-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+        }
+
+        .dog-card-image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .dog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .dog-card:hover .dog-card-image img {
+            transform: scale(1.08);
+        }
+
+        .dog-card-content {
+            padding: 16px;
+        }
+
+        .dog-card-title {
+            color: #d84315;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .dog-card-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .dog-card-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: #555;
+        }
+
+        .dog-card-details span {
+            background: #f7f2ee;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #f0e1d5;
+        }
+
+        .dog-card-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        /* --- GALLERY MODAL --- */
+        .gallery-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .gallery-modal.open {
+            display: flex;
+        }
+
+        .gallery-panel {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-header {
+            padding: 16px 20px;
+            background: #d84315;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .gallery-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .gallery-body {
+            padding: 20px;
+            text-align: center;
+            background: #f8f8f8;
+        }
+
+        .gallery-image {
+            max-height: 65vh;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #111;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: auto;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+
+        .gallery-counter {
+            margin-top: 16px;
+            font-size: 0.98rem;
+            color: #555;
+        }
+
+        .gallery-description {
+            margin-top: 16px;
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .gallery-details span {
+            background: #f7f2ee;
+            color: #555;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #e6d7c4;
+            font-size: 0.9rem;
+        }
+
+        .gallery-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-button {
+            flex: 1;
+            padding: 12px 18px;
+            background: #d84315;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+
+        .gallery-button:hover {
+            background: #bf360c;
+        }
+
+        .gallery-button:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.8rem; }
+            .dog-list { padding: 20px; }
+            .navbar { flex-direction: column; gap: 10px; padding: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh menu điều hướng (Navbar) -->
+    <nav class="navbar">
+        <div class="nav-brand">🐾 Thú Cưng VN</div>
+        <div class="nav-links">
+            <a href="index.html">Trang chủ</a>
+            <a href="danh-sach.html" class="active">Khám phá</a>
+        </div>
+    </nav>
+    
+    <!-- Tiêu đề trang -->
+    <header class="page-header">
+        <h1>🐕 Top 10 Giống Chó Nổi Tiếng Tại Việt Nam</h1>
+        <p>Khám phá những giống chó được yêu thích nhất và phổ biến nhất</p>
+    </header>
+
+    <!-- Danh sách giống chó -->
+    <main>
+        <section class="dog-list">
+            
+            <!-- 1. Alaska Malamute -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="alaska/1.jpg" alt="Alaska Malamute">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Alaska Malamute</div>
+                    <p class="dog-card-description">
+                        Là một trong những giống chó lớn nhất và mạnh nhất. Alaska Malamute có tính tình trung thành, vui vẻ và rất yêu thích hoạt động ngoài trời. Chúng rất thích làm việc và cần rất nhiều bài tập.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Trung thành, năng động</span>
+                        <span>📏 Kích thước: Lớn</span>
+                        <span>⏳ Tuổi thọ: 10-14 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Alaska</span>
+                        <span>⚖️ Cân nặng: 34-45kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Chihuahua -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="chihuahua/1.jpg" alt="Chihuahua">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Chihuahua</div>
+                    <p class="dog-card-description">
+                        Giống chó nhỏ nhất thế giới nhưng có tinh thần rất to lớn. Chihuahua tràn đầy năng lượng, trung thành với chủ nhân và yêu thích chơi đùa. Chúng là người bạn tuyệt vời cho những gia đình nhỏ gọn.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Lanh lợi, cảnh giác</span>
+                        <span>📏 Kích thước: Nhỏ</span>
+                        <span>⏳ Tuổi thọ: 12-20 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Mexico</span>
+                        <span>⚖️ Cân nặng: 1-3kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Corgi -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="corgi/1.jpg" alt="Corgi">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Corgi</div>
+                    <p class="dog-card-description">
+                        Corgi nổi tiếng với những chiếc tai to lớn dễ thương và vẻ ngoài vui tươi. Chúng tính tình thân thiện, thông minh và rất dễ huấn luyện. Corgi yêu thích chơi với gia đình và bạn bè.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Vui vẻ, ngoan ngoãn</span>
+                        <span>📏 Kích thước: Vừa</span>
+                        <span>⏳ Tuổi thọ: 12-14 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Wales</span>
+                        <span>⚖️ Cân nặng: 11-15kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Golden Retriever -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="golden/1.jpg" alt="Golden Retriever">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Golden Retriever</div>
+                    <p class="dog-card-description">
+                        Với vẻ ngoài thanh lịch và lông vàng óng ả, Golden Retriever nổi tiếng với tính tình thân thiện và trung thành. Chúng rất thích chơi nước và là những bạn tuyệt vời cho gia đình.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Thân thiện, dễ gần</span>
+                        <span>📏 Kích thước: Lớn</span>
+                        <span>⏳ Tuổi thọ: 10-12 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Scotland</span>
+                        <span>⚖️ Cân nặng: 25-37kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Husky -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="husky/1.jpg" alt="Siberian Husky">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Siberian Husky</div>
+                    <p class="dog-card-description">
+                        Husky nổi tiếng với cặp mắt xanh tuyệt đẹp và bộ lông xám trắng bạc hà. Chúng tràn đầy năng lượng, yêu thích chạy nhảy và là những người bạn rất vui vẻ cho gia đình.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Năng động, quấn chủ</span>
+                        <span>📏 Kích thước: Lớn</span>
+                        <span>⏳ Tuổi thọ: 12-15 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Siberia</span>
+                        <span>⚖️ Cân nặng: 16-27kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Poodlie -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="poodle/1.jpg" alt="Poodle">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Poodle</div>
+                    <p class="dog-card-description">
+                        Poodle là một trong những giống chó thông minh nhất thế giới. Chúng có bộ lông dày xoăn rất đặc trưng và rất dễ huấn luyện. Poodle tính tình vui vẻ, trung thành và rất yêu thích hội tụ.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Thông minh, hiếu động</span>
+                        <span>📏 Kích thước: Vừa</span>
+                        <span>⏳ Tuổi thọ: 12-15 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Pháp</span>
+                        <span>⚖️ Cân nặng: 3-32kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Pug -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="pug/1.jpg" alt="Pug">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Pug</div>
+                    <p class="dog-card-description">
+                        Pug với khuôn mặt bẹp dúm và cặp mắt tròn to khiến chúng trông rất dễu thương. Chúng tính tình lười biếng nhưng rất vui vẻ và yêu thích co ẩm ủ bên gia đình. Pug là lựa chọn hoàn hảo cho apartment.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Dễ thương, nũng nịu</span>
+                        <span>📏 Kích thước: Nhỏ</span>
+                        <span>⏳ Tuổi thọ: 12-15 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Trung Quốc</span>
+                        <span>⚖️ Cân nặng: 6-8kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Choco (Chó cỏ Việt Nam) -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="choco/1.jpg" alt="Chó cỏ Việt Nam">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Chó cỏ Việt Nam</div>
+                    <p class="dog-card-description">
+                        Chó cỏ Việt Nam là giống chó bản địa Việt Nam với cơ thể săn chắc và rất trung thành. Chúng dễ thích nghi, thông minh và là người bạn tuyệt vời cho gia đình Việt.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Trung thành, linh hoạt</span>
+                        <span>📏 Kích thước: Vừa</span>
+                        <span>⏳ Tuổi thọ: 10-14 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Việt Nam</span>
+                        <span>⚖️ Cân nặng: 12-18kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Phốc sóc (Pomeranian) -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="phocsoc/1.jpg" alt="Phốc sóc">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Phốc sóc</div>
+                    <p class="dog-card-description">
+                        Phốc sóc là giống chó cảnh nhỏ nhắn, lông dài xù và rất dễ thương. Chúng thông minh, quấn chủ và thường được nuôi trong nhà, phù hợp với gia đình thích chó cưng dễ dạy.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Dễ thương, quấn chủ</span>
+                        <span>📏 Kích thước: Nhỏ</span>
+                        <span>⏳ Tuổi thọ: 12-16 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Châu Âu</span>
+                        <span>⚖️ Cân nặng: 1.5-3kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Phú Quốc Ridgeback -->
+            <div class="dog-card">
+                <div class="dog-card-image">
+                    <img src="phuquoc/1.jpg" alt="Phú Quốc Ridgeback">
+                </div>
+                <div class="dog-card-content">
+                    <div class="dog-card-title">Phú Quốc Ridgeback</div>
+                    <p class="dog-card-description">
+                        Phú Quốc Ridgeback là một biến thể khác của chó Phú Quốc với các đặc điểm tương tự nhưng có sự khác biệt nhất định. Chúng rất thông minh, dũng cảm và là những người bạn trung thành tuyệt vời cho những gia đình sống ở vùng nông thôn.
+                    </p>
+                    <div class="dog-card-details">
+                        <span>💖 Tính cách: Thông minh, bảo vệ</span>
+                        <span>📏 Kích thước: Vừa</span>
+                        <span>⏳ Tuổi thọ: 12-16 năm</span>
+                    </div>
+                    <div class="dog-card-info">
+                        <span>📍 Xuất xứ: Việt Nam</span>
+                        <span>⚖️ Cân nặng: 18-22kg</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>&copy; 2026 - Dự án Giới thiệu Thú cưng. Thiết kế với HTML & CSS cơ bản.</p>
+        <p>Nhóm phát triển: Nguyễn Minh Dũng, Lưu Thành Đông, Trần Quang Nam Khánh</p>
+    </footer>
+
+    <!-- Gallery modal cho từng chú chó -->
+    <div class="gallery-modal" id="gallery-modal">
+        <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+            <div class="gallery-header">
+                <div class="gallery-title" id="gallery-title">Bộ ảnh chó</div>
+                <button class="gallery-close" id="gallery-close" aria-label="Đóng">×</button>
+            </div>
+            <div class="gallery-body">
+                <div class="gallery-image">
+                    <img src="" alt="Hình ảnh chú chó" id="gallery-image">
+                </div>
+                <div class="gallery-counter" id="gallery-counter">1 / 5</div>
+                <div class="gallery-description" id="gallery-description">Mô tả chi tiết sẽ hiển thị ở đây khi chọn chú chó.</div>
+                <div class="gallery-details" id="gallery-details"></div>
+                <div class="gallery-actions">
+                    <button class="gallery-button" id="gallery-prev">‹ Trước</button>
+                    <button class="gallery-button" id="gallery-next">Sau ›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dogCards = document.querySelectorAll('.dog-card');
+        const modal = document.getElementById('gallery-modal');
+        const modalTitle = document.getElementById('gallery-title');
+        const modalImage = document.getElementById('gallery-image');
+        const modalCounter = document.getElementById('gallery-counter');
+        const modalDescription = document.getElementById('gallery-description');
+        const modalDetails = document.getElementById('gallery-details');
+        const prevButton = document.getElementById('gallery-prev');
+        const nextButton = document.getElementById('gallery-next');
+        const closeButton = document.getElementById('gallery-close');
+
+        let currentFolder = '';
+        let currentTitle = '';
+        let currentIndex = 0;
+        let currentDescription = '';
+        let currentDetailItems = [];
+        const totalImages = 5;
+
+        function updateGallery() {
+            modalImage.src = `${currentFolder}/${currentIndex + 1}.jpg`;
+            modalImage.alt = `${currentTitle} - ảnh ${currentIndex + 1}`;
+            modalCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+            modalDescription.textContent = currentDescription;
+            modalDetails.innerHTML = currentDetailItems.map(item => `<span>${item}</span>`).join('');
+        }
+
+        function openGallery(folder, title, description, detailItems) {
+            currentFolder = folder;
+            currentTitle = title;
+            currentDescription = description;
+            currentDetailItems = detailItems;
+            currentIndex = 0;
+            modalTitle.textContent = title;
+            updateGallery();
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        dogCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const firstImage = card.querySelector('.dog-card-image img');
+                const rawSrc = firstImage.getAttribute('src');
+                const folder = rawSrc.substring(0, rawSrc.lastIndexOf('/'));
+                const title = card.querySelector('.dog-card-title').textContent;
+                const description = card.querySelector('.dog-card-description').textContent.trim();
+                const detailItems = Array.from(card.querySelectorAll('.dog-card-details span')).map(span => span.textContent.trim());
+                openGallery(folder, title, description, detailItems);
+            });
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+            updateGallery();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalImages;
+            updateGallery();
+        });
+
+        closeButton.addEventListener('click', closeGallery);
+
+        modal.addEventListener('click', event => {
+            if (event.target === modal) {
+                closeGallery();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (!modal.classList.contains('open')) return;
+            if (event.key === 'ArrowLeft') {
+                currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+                updateGallery();
+            }
+            if (event.key === 'ArrowRight') {
+                currentIndex = (currentIndex + 1) % totalImages;
+                updateGallery();
+            }
+            if (event.key === 'Escape') {
+                closeGallery();
+            }
+        });
+    </script>
+</body>
+</html>
